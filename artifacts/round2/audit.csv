@@ -1,0 +1,3 @@
+split,variant,queries,ndcg,contacts_top10,contacts
+main,mean,12335,0.3003140561003905,326,591
+repeat,mean,5958,0.30871127914055785,195,324

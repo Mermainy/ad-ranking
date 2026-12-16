@@ -1,0 +1,51 @@
+{
+  "train": [
+    0,
+    1,
+    2
+  ],
+  "valid": [
+    3,
+    4
+  ],
+  "train_seconds": 71.84532979999858,
+  "predict_seconds": 3.421097700000246,
+  "catboost": "1.2.10",
+  "params": {
+    "loss_function": "YetiRank:mode=NDCG;top=10;dcg_type=Base;dcg_denominator=LogPosition",
+    "iterations": 100,
+    "learning_rate": 0.1,
+    "depth": 6,
+    "random_seed": 42,
+    "thread_count": 6,
+    "allow_writing_files": false,
+    "verbose": 25,
+    "one_hot_max_size": 50
+  },
+  "features": [
+    "pctr",
+    "log_price",
+    "item_age_days",
+    "category",
+    "location_id",
+    "pctr_rank",
+    "price_delta",
+    "user_known",
+    "user_history_present",
+    "user_views_7d",
+    "user_item_views_7d",
+    "user_logcat_views_7d",
+    "user_item_hours_since_view",
+    "user_logcat_view_share_7d",
+    "user_logcat_hours_since_view",
+    "user_logcat_median_view_price_7d",
+    "price_vs_user_logcat_median_7d",
+    "word_share",
+    "num_state",
+    "empty_query",
+    "empty_title",
+    "tfidf"
+  ],
+  "ndcg": 0.2908577994021051,
+  "queries": 12335
+}

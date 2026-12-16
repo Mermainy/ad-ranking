@@ -1,0 +1,34 @@
+{
+  "train": [
+    0,
+    1,
+    2
+  ],
+  "valid": [
+    3,
+    4
+  ],
+  "train_seconds": 65.44092649999948,
+  "predict_seconds": 3.9215552999994543,
+  "catboost": "1.2.10",
+  "params": {
+    "loss_function": "YetiRank:mode=NDCG;top=10;dcg_type=Base;dcg_denominator=LogPosition",
+    "iterations": 100,
+    "learning_rate": 0.1,
+    "depth": 6,
+    "random_seed": 42,
+    "thread_count": 6,
+    "allow_writing_files": false,
+    "verbose": 25,
+    "one_hot_max_size": 50
+  },
+  "features": [
+    "pctr",
+    "log_price",
+    "item_age_days",
+    "category",
+    "location_id"
+  ],
+  "ndcg": 0.2647901399079996,
+  "queries": 12335
+}

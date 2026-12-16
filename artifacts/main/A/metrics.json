@@ -1,0 +1,20 @@
+{
+  "train": [
+    0,
+    1,
+    2
+  ],
+  "valid": [
+    3,
+    4
+  ],
+  "train_seconds": 5.999972927384079e-07,
+  "predict_seconds": 1.146280700002535,
+  "catboost": "1.2.10",
+  "params": {},
+  "features": [
+    "pctr"
+  ],
+  "ndcg": 0.26284012304060694,
+  "queries": 12335
+}

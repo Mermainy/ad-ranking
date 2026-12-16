@@ -221,3 +221,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local ranking datasets and reproducible caches
+/data/*.gz
+/data/sample_submission.csv
+/artifacts/work/
+/artifacts/*/*/scores.csv.gz
+/artifacts/*/*/rank.cbm
+/artifacts/*/contacts.csv
+/artifacts/submission.csv
+/artifacts/round2/**/*.npy
+/artifacts/round2/**/*.cbm
+/artifacts/round2/**/scores.csv.gz
+/artifacts/round2/submission.csv
+/artifacts/round3/**/*.npy
+/artifacts/round3/**/*.cbm
+/artifacts/round3/**/*.pt
+/artifacts/round3/**/scores.csv.gz
+/artifacts/round3/**/42_weighted.txt
+/artifacts/round3/submission.csv
+/artifacts/round4/**/*.pt
+/artifacts/round4/**/*.npy
+/artifacts/round4/**/scores.csv.gz
+/artifacts/round4/submission.csv
+/artifacts/round4/main/*.csv
+/artifacts/round4/repeat/*.csv
+/data/packed_sample_submission.csv

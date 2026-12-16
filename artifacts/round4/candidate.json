@@ -1,0 +1,11 @@
+{
+  "model": "attention_e5_product",
+  "epoch": 8,
+  "net_weight": 0.625,
+  "anchor": "cat",
+  "ndcg_main": 0.3085740095509,
+  "delta_main": 0.004619778969282476,
+  "ndcg_repeat": 0.31517989590689216,
+  "delta_repeat": 0.0025549720942353808,
+  "min_gain": 0.0025549720942353808
+}

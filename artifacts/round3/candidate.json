@@ -1,0 +1,8 @@
+{
+  "name": "cat75_net25",
+  "weights": {
+    "reference": 0,
+    "all": 0.75,
+    "net": 0.25
+  }
+}
