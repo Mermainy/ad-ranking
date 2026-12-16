@@ -1,0 +1,5 @@
+fold,segment,groups,r8,misses,actions,seen_actions,seen_hits,unseen_hits
+repeat,cold,886,0.3040280122614218,326,1673,0,0,841
+repeat,history,883,0.300959485712052,307,1730,0,0,829
+repeat,price,3556,0.30827104883841233,1225,7089,0,0,3427
+repeat,repeat,633,0.39722151110156967,151,1401,273,268,507

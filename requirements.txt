@@ -13,3 +13,4 @@ lightgbm==4.7.0
 PyStemmer==3.2.1
 reportlab
 scipy
+rapidfuzz==3.14.7

@@ -55,7 +55,7 @@ def embedding_inputs(fold):
         pieces = []
         for day in days:
             path = (ROOT / f"day{day}.parquet").as_posix()
-            if group and fold == "final":
+            if group and fold in ("final", "early"):
                 pieces.append(np.load(MODEL / f"pairs{day}.npy"))
                 continue
             mask = db.execute(f"""select min(target) over w lo, max(target) over w hi
@@ -158,7 +158,7 @@ def arrays(fold):
     del tr
     train = list(packs(starts, lens))
     df = matrix(fold, False, ["past", "text"])
-    if fold == "final":
+    if fold in ("final", "early"):
         vx, starts, lens, _ = prepare(df, stats)
         return x, y, train, vx, list(packs(starts, lens)), None, None, None, stats
     pred = df[KEY + ["day", "target"]].copy()
@@ -195,7 +195,8 @@ def arrays(fold):
 def run(fold, requested):
     out = OUT / fold
     out.mkdir(parents=True, exist_ok=True)
-    suffix = "_8.npy" if fold == "final" else ".csv"
+    inference = fold in ("final", "early")
+    suffix = "_8.npy" if inference else ".csv"
     pending = [k for k in requested if not (out / f"{k}{suffix}").exists()]
     if not pending:
         return
@@ -209,7 +210,11 @@ def run(fold, requested):
     (out / "stats.json").write_text(
         json.dumps({**stats, "categories": stats["categories"].tolist()})
     )
-    text = set(json.loads((OLD / fold / "net/stats.json").read_text())["cols"])
+    text = (
+        set(json.loads((OLD / fold / "net/stats.json").read_text())["cols"])
+        if any(TRIALS[k][1] == "text" for k in pending)
+        else set()
+    )
     idx = [
         3 * i + j for i, c in enumerate(stats["cols"]) if c in text for j in range(3)
     ]
@@ -266,7 +271,7 @@ def run(fold, requested):
             assert np.isfinite(s).all()
             torch.save(net.state_dict(), out / f"{tag}_{epoch}.pt")
             np.save(out / f"{tag}_{epoch}.npy", s.astype("float32"))
-            if fold == "final":
+            if inference:
                 print(fold, tag, epoch, len(s), flush=True)
                 continue
             for frac in [1.0, 0.25, 0.5]:
@@ -284,7 +289,7 @@ def run(fold, requested):
                 round(time.perf_counter() - t, 1),
                 flush=True,
             )
-        if fold == "final":
+        if inference:
             del net, opt
             continue
         pd.DataFrame(
